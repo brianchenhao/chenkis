@@ -16,7 +16,7 @@ Shared rules and code map for `chenkis` (commercial Chenki personal management p
 - **Project:** `brianchenhaov2` (`https://uuwlkgmsfrxjbmkenhyi.supabase.co`), intentionally shared with `portal.brianchenhao.com` for v1.
 - **Isolation:** Chenki uses only `public.chenki_portal_state` and `public.chenki_tasks` with RLS (`auth.uid() = user_id`). `portal` gates access behind `portal_is_admin` allowlist. Never alter `portal_*` tables or overwrite the shared Auth **Site URL** (`http://localhost:3000`).
 - **Auth Redirect URLs:** `https://chenki.com/auth/callback` and `http://localhost:3000/auth/callback`.
-- **Google OAuth:** **ENABLED** using dedicated GCP project `chenki-519214` (currently in Testing mode with Brian's two Gmail addresses as test users; add homepage + privacy policy URLs on GCP Branding before publishing to all public users). Never reuse unrelated project credentials or commit secrets.
+- **Google OAuth:** **ENABLED & In production** using dedicated GCP project `chenki-519214` (Branding home page `https://chenki.com`, privacy policy `https://chenki.com/privacy`). Never reuse unrelated project credentials or commit secrets.
 - **Future split:** Move Chenki to its own dedicated Supabase project before onboarding paying customers at scale.
 
 ## Code Map
