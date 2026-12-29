@@ -1,140 +1,87 @@
 @import "tailwindcss";
 
-@theme {
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ede9fe;
-  --color-brand-200: #ddd6fe;
-  --color-brand-300: #c4b5fd;
-  --color-brand-400: #a78bfa;
-  --color-brand-500: #8b5cf6;
-  --color-brand-600: #7c3aed;
-  --color-brand-700: #6d28d9;
-  --color-brand-800: #5b21b6;
-  --color-brand-900: #4c1d95;
-  --color-pink: #ec4899;
-  --color-pink-bright: #f472b6;
-  --color-ink: #08080c;
-  --color-ink-soft: #0e0e16;
-
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", monospace;
-
-  --animate-aurora: aurora 18s ease-in-out infinite alternate;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --animate-marquee: marquee 28s linear infinite;
-}
-
-@keyframes aurora {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(4%, -3%, 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(-3%, 4%, 0) scale(1.05);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* Calm, light-first palette matching portal.brianchenhao.com (bright mode). */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --background: #f4f5f3;
+  --foreground: #1a1c1e;
+  --panel: #ffffff;
+  --panel2: #eceeed;
+  --border: rgba(26, 28, 30, 0.09);
+  --border-strong: rgba(26, 28, 30, 0.2);
+  --muted: rgba(26, 28, 30, 0.56);
+  --subtle: rgba(26, 28, 30, 0.42);
+  --input-bg: #f8f9f8;
+  --hover: rgba(26, 28, 30, 0.045);
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --btn-ink: #ffffff;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.1);
+  --sky: #0369a1;
+  --sky-soft: rgba(3, 105, 161, 0.1);
 }
 
-html {
-  scroll-behavior: smooth;
+/* Optional dark mode matching portal.brianchenhao.com (default dark). */
+html.dark {
+  color-scheme: dark;
+  --background: #0a0a0c;
+  --foreground: #ededf0;
+  --panel: #111114;
+  --panel2: #0d0d10;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --muted: rgba(255, 255, 255, 0.58);
+  --subtle: rgba(255, 255, 255, 0.4);
+  --input-bg: rgba(0, 0, 0, 0.35);
+  --hover: rgba(255, 255, 255, 0.06);
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --btn-ink: #04150e;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.12);
+}
+
+@theme inline {
+  --color-bg: var(--background);
+  --color-ink: var(--foreground);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-input-bg: var(--input-bg);
+  --color-hover: var(--hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-btn-ink: var(--btn-ink);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular, monospace);
 }
 
 body {
-  background: var(--color-ink);
-  color: #e7e5f0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* Reveal-on-scroll */
-.reveal {
-  opacity: 0;
-}
-.reveal.in {
-  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Gradient text helper */
-.text-gradient {
-  background: linear-gradient(100deg, #c4b5fd 0%, #f472b6 55%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Animated conic border for the waitlist card */
-.grad-border {
-  position: relative;
-  background:
-    linear-gradient(var(--color-ink-soft), var(--color-ink-soft)) padding-box,
-    linear-gradient(120deg, #7c3aed, #ec4899, #7c3aed) border-box;
-  border: 1px solid transparent;
-}
-
-/* Subtle dotted grid background */
-.dot-grid {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    rgba(196, 181, 253, 0.14) 1px,
-    transparent 0
-  );
-  background-size: 26px 26px;
 }
 
 ::selection {
-  background: rgba(236, 72, 153, 0.3);
-  color: #fff;
-}
-
-/* Thin scrollbar for code blocks */
-.code-scroll::-webkit-scrollbar {
-  height: 8px;
-}
-.code-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148, 122, 224, 0.4);
-  border-radius: 8px;
+  background: rgba(5, 150, 105, 0.22);
 }
